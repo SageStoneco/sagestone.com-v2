@@ -128,7 +128,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
                   <input {...fieldProps("phone")} required={form.smsConsent} type="tel" name="phone" autoComplete="tel" inputMode="tel" maxLength={25} value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder="+1 (555) 000-0000" />
                 </Field>
                 <Field label="What do you need support with?" error={errors.service} errorId="contact-service-error">
-                  <select {...fieldProps("service")} required aria-required="true" name="service" value={form.service} onChange={(e) => update("service", e.target.value)} className={`${fieldProps("service").className} ${form.service === "" ? "text-slate-olive/70 dark:text-muted-foreground" : ""}`}>
+                  <select {...fieldProps("service")} required aria-required="true" name="service" value={form.service} onChange={(e) => update("service", e.target.value)} className={`${fieldProps("service").className} ${form.service === "" ? "text-slate-olive dark:text-muted-foreground" : ""}`}>
                     <option value="">Select a service</option>
                     {services.map((s) => (
                       <option key={s.slug} value={s.title}>{s.title}</option>
@@ -138,7 +138,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
                 </Field>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field label="Hours needed" optional>
-                    <select id="contact-hours" name="hours" value={form.hours} onChange={(e) => update("hours", e.target.value)} className={`${inputBase} ${form.hours === "" ? "text-slate-olive/70 dark:text-muted-foreground" : ""}`}>
+                    <select id="contact-hours" name="hours" value={form.hours} onChange={(e) => update("hours", e.target.value)} className={`${inputBase} ${form.hours === "" ? "text-slate-olive dark:text-muted-foreground" : ""}`}>
                       <option value="">Select</option>
                       {HOURS_OPTIONS.map((o) => (
                         <option key={o} value={o}>{o}</option>
@@ -146,7 +146,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
                     </select>
                   </Field>
                   <Field label="Start date" optional>
-                    <select id="contact-timeline" name="timeline" value={form.timeline} onChange={(e) => update("timeline", e.target.value)} className={`${inputBase} ${form.timeline === "" ? "text-slate-olive/70 dark:text-muted-foreground" : ""}`}>
+                    <select id="contact-timeline" name="timeline" value={form.timeline} onChange={(e) => update("timeline", e.target.value)} className={`${inputBase} ${form.timeline === "" ? "text-slate-olive dark:text-muted-foreground" : ""}`}>
                       <option value="">Select</option>
                       {TIMELINE_OPTIONS.map((o) => (
                         <option key={o} value={o}>{o}</option>

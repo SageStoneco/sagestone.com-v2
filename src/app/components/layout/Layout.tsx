@@ -23,7 +23,7 @@ export function Layout() {
       >
         Skip to content
       </a>
-      <RouteHead />
+      <SiteEffects />
       <Header dark={dark} onToggleDark={() => setDark((v) => !v)} />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
