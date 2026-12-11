@@ -64,6 +64,7 @@ export function Home() {
         </Container>
 
         <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[45%]">
+          <div className="overflow-clip lg:h-full">
           <ImageWithFallback
             src={images.heroFounder}
             srcSet="/founder-hero-640.webp 640w, /founder-hero.webp 1023w"
@@ -73,13 +74,14 @@ export function Home() {
             {...({ fetchpriority: "high" } as Record<string, string>)}
             width={1023}
             height={1537}
-            className="aspect-[4/5] w-full object-cover object-[50%_20%] sm:aspect-[4/3] lg:aspect-auto lg:h-full"
+            className="hero-photo aspect-[4/5] w-full object-cover object-[50%_20%] sm:aspect-[4/3] lg:aspect-auto lg:h-full"
           />
+          </div>
           {/* Settles the photo into the Pine ground: top edge on phones, left edge on desktop */}
           <div aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-pine to-transparent to-25% lg:bg-linear-to-r lg:to-35%" />
           {/* Keeps the nav legible over the light part of the photo */}
           <div aria-hidden="true" className="absolute inset-x-0 top-0 hidden h-44 bg-linear-to-b from-pine via-pine/75 to-transparent lg:block" />
-          <HandOffLedger className="absolute -bottom-24 left-6 w-[min(19rem,calc(100%-3rem))] lg:-bottom-14 lg:left-6 xl:-left-16" />
+          <HandOffLedger className="hero-ledger absolute -bottom-24 left-6 w-[min(19rem,calc(100%-3rem))] lg:-bottom-14 lg:left-6 xl:-left-16" />
         </div>
       </section>
 
@@ -108,7 +110,7 @@ export function Home() {
                 <Link
                   key={service.slug}
                   to={`/services/${service.slug}`}
-                  className="group block rounded-sm border-t border-chalk/25 py-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-chalk"
+                  className="draw-rule group relative block rounded-sm border-t border-chalk/25 py-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-chalk"
                 >
                   <h3 className="flex items-start justify-between gap-4 text-[1.4rem] leading-tight text-chalk">
                     {service.title}
@@ -139,7 +141,7 @@ export function Home() {
                 alt="Kuha guest album on a phone, with Add Photos and Gallery options"
                 width={1080}
                 height={1920}
-                className="absolute bottom-0 right-0 w-[42%] rounded-[1.4rem] border-[6px] border-cloud object-cover dark:border-card"
+                className="slide-over absolute bottom-0 right-0 w-[42%] rounded-[1.4rem] border-[6px] border-cloud object-cover dark:border-card"
               />
             </div>
             <div>
@@ -173,9 +175,9 @@ export function Home() {
       <Section className="bg-soft-stone dark:bg-background">
         <Container>
           <SectionHeader title="From first call to steady support in four steps" />
-          <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="step-rail mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step) => (
-              <li key={step.number}>
+              <li key={step.number} className="relative border-t border-charcoal/20 pt-8 dark:border-border">
                 <span aria-hidden="true" className="block text-[4rem] leading-none tracking-[-0.04em] text-sage-ink" style={serif}>
                   {Number(step.number)}
                 </span>
