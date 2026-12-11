@@ -25,7 +25,7 @@ export function HandOffPicker() {
           key={industry.slug}
           value={industry.slug}
           forceMount
-          className="mt-10 rounded-lg animate-in fade-in duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-8 focus-visible:ring-offset-background data-[state=inactive]:hidden md:mt-12"
+          className="picker-panel mt-10 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-8 focus-visible:ring-offset-background data-[state=inactive]:hidden md:mt-12"
         >
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <div>

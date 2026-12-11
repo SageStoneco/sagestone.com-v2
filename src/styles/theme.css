@@ -240,6 +240,89 @@
   }
 }
 
+/* ---------- Homepage motion ----------
+   Every end state is the plain layout, so browsers without scroll timelines
+   (and reduced-motion visitors) simply see the finished page. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo {
+    animation: photo-settle 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-ledger {
+    animation: rise 0.8s 0.15s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Switching business type: the new tasks arrive top to bottom. */
+  .picker-panel[data-state="active"] :is(li, dl > div) {
+    animation: rise-small 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .picker-panel :is(li, dl > div):nth-child(2) { animation-delay: 50ms; }
+  .picker-panel :is(li, dl > div):nth-child(3) { animation-delay: 100ms; }
+  .picker-panel :is(li, dl > div):nth-child(4) { animation-delay: 150ms; }
+
+  @supports (animation-timeline: view()) {
+    /* The gold line, drawn along each rule as it scrolls into view. */
+    .draw-rule::before,
+    .step-rail > li::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 2px;
+      background: var(--gold);
+      transform-origin: left;
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: cover 12% cover 38%;
+    }
+
+    .slide-over {
+      animation: slide-over linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    /* Four across: the line runs through the steps in order, bridging the gaps. */
+    @media (min-width: 64rem) {
+      .step-rail > li:not(:last-child)::before { right: -2.5rem; }
+      .step-rail > li:nth-child(1)::before { animation-range: cover 15% cover 25%; }
+      .step-rail > li:nth-child(2)::before { animation-range: cover 25% cover 35%; }
+      .step-rail > li:nth-child(3)::before { animation-range: cover 35% cover 45%; }
+      .step-rail > li:nth-child(4)::before { animation-range: cover 45% cover 55%; }
+    }
+
+    /* Below the fold on phones, so each strike follows the scroll. */
+    @media (max-width: 63.99rem) {
+      .hero-ledger { animation: none; }
+      .ledger-strike {
+        animation: ledger-strike linear both;
+        animation-delay: 0s !important; /* the inline stagger is for the timed version */
+        animation-timeline: view();
+        animation-range: cover 18% cover 34%;
+      }
+    }
+  }
+}
+
+@keyframes photo-settle {
+  from { transform: scale(1.06); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(2rem); }
+}
+
+@keyframes rise-small {
+  from { opacity: 0; transform: translateY(0.5rem); }
+}
+
+@keyframes draw-line {
+  from { transform: scaleX(0); }
+}
+
+@keyframes slide-over {
+  from { transform: translateY(5rem) rotate(4deg); }
+}
+
 /* Reduced motion: covers all CSS
    transitions/animations (hover lifts, image zooms, arrow slides, accordion). */
 @media (prefers-reduced-motion: reduce) {

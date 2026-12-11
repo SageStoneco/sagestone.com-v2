@@ -1,6 +1,7 @@
 const items = ["Inbox and calendar", "Customer replies", "CRM clean-up", "Invoice follow-ups"];
 
 /* The hero's one animated moment: everyday tasks struck off in gold, one after another.
+   On phones each strike follows the scroll instead, since the card starts below the fold.
    With reduced motion the lines are simply already drawn (see theme.css). */
 export function HandOffLedger({ className = "" }: { className?: string }) {
   return (

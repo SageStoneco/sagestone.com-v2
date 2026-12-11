@@ -192,7 +192,8 @@ Refined and restrained: soft-rounded, low-shadow, understated. Quality through s
 - **Do** keep surfaces flat at rest; use shadow only as a state response (The Flat-By-Default Rule).
 - **Do** meet WCAG 2.1 AA — verify Slate Olive and Muted Gold on Ivory hit ≥4.5:1 for body text; bump toward Charcoal if close.
 - **Do** keep the homepage hero on Pine in both themes, with the header in its dark treatment until the page scrolls.
-- **Do** limit the homepage to one animated moment: the gold line striking tasks off the hand-off ledger.
+- **Do** build homepage motion on one idea, the gold line: it strikes tasks off the ledger, then draws through the services and the four steps on scroll. Photos may settle or slide; text never waits for an animation to be readable.
+- **Do** write homepage motion in CSS (`theme.css`), so content is visible without JavaScript and in browsers without scroll timelines.
 - **Do** provide a `prefers-reduced-motion` alternative for every `motion`-driven animation.
 - **Do** vary section spacing and eyebrow cadence for rhythm.
 
