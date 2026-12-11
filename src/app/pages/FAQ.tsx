@@ -1,7 +1,10 @@
 import { useMemo, useState } from "react";
 import { Container, Section } from "../components/ui-brand/primitives";
 import { FAQAccordion, PageHero, CTABand } from "../components/ui-brand/components";
-import { faqs } from "../content/site";
+import { faqs as baseFaqs } from "../content/site";
+import { pricingFaqs } from "../content/pricing";
+
+const faqs = [...pricingFaqs.map((f) => ({ ...f, category: "Pricing" })), ...baseFaqs];
 
 export function FAQ() {
   const categories = useMemo(

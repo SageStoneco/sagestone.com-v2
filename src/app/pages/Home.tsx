@@ -7,6 +7,7 @@ import { HandOffLedger } from "../components/ui-brand/HandOffLedger";
 import { HandOffPicker } from "../components/ui-brand/HandOffPicker";
 import { services, processSteps, faqs, images, caseStudies } from "../content/site";
 import { FOUNDER } from "../content/founder";
+import { PricingCards } from "../components/growth/PricingCards";
 
 const serif = { fontFamily: "var(--font-display)", fontWeight: 600 } as const;
 
@@ -191,6 +192,25 @@ export function Home() {
               </div>
             ))}
           </dl>
+        </Container>
+      </Section>
+
+      {/* ---------- Pricing preview ---------- */}
+      <Section>
+        <Container>
+          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <SectionHeader
+              title="Simple engagement models"
+              description="Part-time, full-time, or a small team. Every engagement includes matching, documented onboarding and ongoing SageStone oversight."
+            />
+            <Link to="/pricing" className="group inline-flex shrink-0 items-center gap-2 font-medium text-sage-ink">
+              Pricing details
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+          <div className="mt-14">
+            <PricingCards compact />
+          </div>
         </Container>
       </Section>
 

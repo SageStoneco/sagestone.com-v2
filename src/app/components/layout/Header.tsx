@@ -13,6 +13,7 @@ const nav = [
   { label: "Industries", to: "/industries" },
   { label: "Case Studies", to: "/case-studies" },
   { label: "Blog", to: "/blog" },
+  { label: "Pricing", to: "/pricing" },
   { label: "FAQ", to: "/faq" },
 ];
 
