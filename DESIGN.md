@@ -4,6 +4,7 @@ description: Calm, trustworthy, grounded brand system for dedicated Filipino sup
 colors:
   sage: "#7E8A77"
   sage-deep: "#6D7867"
+  sage-ink: "#59634F"
   gold: "#B49A6C"
   charcoal: "#222622"
   slate-olive: "#5E655C"
@@ -48,12 +49,12 @@ spacing:
   section-lg: "112px"
 components:
   button-primary:
-    backgroundColor: "{colors.sage}"
+    backgroundColor: "{colors.sage-ink}"
     textColor: "{colors.cloud}"
     rounded: "{rounded.pill}"
     padding: "10px 20px"
   button-primary-hover:
-    backgroundColor: "{colors.sage-deep}"
+    backgroundColor: "{colors.charcoal}"
     textColor: "{colors.cloud}"
     rounded: "{rounded.pill}"
   button-secondary:
@@ -146,7 +147,7 @@ Flat by default, layered by tone. Depth comes from the stone-and-ivory neutral r
 - **Hover lift** (`box-shadow: 0 4px 12px rgba(34,38,34,0.10)`): The `shadow-md` response on hover for interactive surfaces.
 
 ### Named Rules
-**The Flat-By-Default Rule.** Surfaces are flat at rest. If a shadow is doing decorative work rather than signaling state, delete it and separate the surfaces with tone instead.
+**The Flat-By-Default Rule.** Surfaces are flat at rest. If a shadow is doing decorative work rather than signaling state, delete it and separate the surfaces with tone instead. One exception: the homepage hand-off ledger, which overlaps the photo and the next section and needs a soft shadow to read as a sheet of paper.
 
 ## 5. Components
 
@@ -154,8 +155,8 @@ Refined and restrained: soft-rounded, low-shadow, understated. Quality through s
 
 ### Buttons
 - **Shape:** Fully rounded pill (`border-radius: 9999px`). This is the brand's button silhouette.
-- **Primary:** Stone Sage fill, Cloud text (`bg-sage text-cloud`), `shadow-sm` at rest. Sizes: md `padding: 10px 20px` (0.95rem), lg `padding: 14px 28px` (1rem).
-- **Hover / Focus:** Hover deepens to Sage Deep (`#6D7867`) and lifts to `shadow-md`, 200ms transition. Focus shows a 2px sage ring with a background-colored offset (`focus-visible:ring-2 ring-sage ring-offset-2`).
+- **Primary:** Sage Ink fill, Cloud text (`bg-sage-ink text-cloud`, 6:1; Stone Sage was 3.4:1 and failed AA), `shadow-sm` at rest. Sizes: md `padding: 10px 20px` (0.95rem), lg `padding: 14px 28px` (1rem).
+- **Hover / Focus:** Hover deepens to Charcoal and lifts to `shadow-md`, 200ms transition. Focus shows a 2px sage ring with a background-colored offset (`focus-visible:ring-2 ring-sage ring-offset-2`).
 - **Secondary:** Ghost/outline — 1px charcoal-20% border on transparent; inverts to charcoal fill with cloud text on hover.
 - **Ghost:** No fill; charcoal text shifting to sage on hover.
 
@@ -187,9 +188,11 @@ Refined and restrained: soft-rounded, low-shadow, understated. Quality through s
 - **Do** keep Warm Ivory (`#F5F1E8`) as the page ground and let Cloud/Soft Stone layer depth tonally.
 - **Do** hold Muted Gold to ≤10% of any screen — hairlines and marks only (The One Gold Rule).
 - **Do** set headlines in Fraunces and body in Inter; cap body measure at 65–75ch.
-- **Do** use the pill primary button in Stone Sage → Sage Deep on hover for the "Book a discovery call" CTA.
+- **Do** use the pill primary button in Sage Ink → Charcoal on hover (Chalk fill on Pine panels) for the "Book a discovery call" CTA.
 - **Do** keep surfaces flat at rest; use shadow only as a state response (The Flat-By-Default Rule).
 - **Do** meet WCAG 2.1 AA — verify Slate Olive and Muted Gold on Ivory hit ≥4.5:1 for body text; bump toward Charcoal if close.
+- **Do** keep the homepage hero on Pine in both themes, with the header in its dark treatment until the page scrolls.
+- **Do** limit the homepage to one animated moment: the gold line striking tasks off the hand-off ledger.
 - **Do** provide a `prefers-reduced-motion` alternative for every `motion`-driven animation.
 - **Do** vary section spacing and eyebrow cadence for rhythm.
 

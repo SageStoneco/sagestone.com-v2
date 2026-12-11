@@ -181,7 +181,7 @@ export function Contact() {
                   <input {...fieldProps("phone")} required={form.smsConsent} type="tel" name="phone" autoComplete="tel" inputMode="tel" maxLength={25} value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder="+1 (555) 000-0000" />
                 </Field>
                 <Field label="What do you need support with?" error={errors.service} errorId="contact-service-error">
-                  <select {...fieldProps("service")} required aria-required="true" name="service" value={form.service} onChange={(e) => update("service", e.target.value)} className={`${fieldProps("service").className} ${form.service === "" ? "text-slate-olive/70 dark:text-muted-foreground" : ""}`}>
+                  <select {...fieldProps("service")} required aria-required="true" name="service" value={form.service} onChange={(e) => update("service", e.target.value)} className={`${fieldProps("service").className} ${form.service === "" ? "text-slate-olive dark:text-muted-foreground" : ""}`}>
                     <option value="">Select a service</option>
                     {services.map((s) => (
                       <option key={s.slug} value={s.title}>{s.title}</option>
