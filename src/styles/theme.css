@@ -228,13 +228,26 @@
   }
 }
 
-/* Reduced motion: MotionConfig handles framer-motion; this covers CSS
+/* Hero ledger: a gold line drawn through each task. */
+.ledger-strike {
+  background: linear-gradient(var(--gold), var(--gold)) 0 55% / 100% 2px no-repeat;
+  animation: ledger-strike 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes ledger-strike {
+  from {
+    background-size: 0 2px;
+  }
+}
+
+/* Reduced motion: covers all CSS
    transitions/animations (hover lifts, image zooms, arrow slides, accordion). */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

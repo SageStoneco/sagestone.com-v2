@@ -30,7 +30,7 @@ export function FAQ() {
                 onClick={() => setActive(c)}
                 className={`rounded-full px-5 py-2.5 text-[0.9rem] transition-colors ${
                   active === c
-                    ? "bg-sage text-cloud dark:text-pine"
+                    ? "bg-sage-ink text-cloud dark:text-pine"
                     : "border border-border text-charcoal hover:border-sage/40 dark:text-chalk"
                 }`}
               >
