@@ -55,7 +55,7 @@ export function Header({
       <Container className="flex h-20 items-center justify-between">
         <Logo />
 
-        <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1">
+        <nav className="hidden items-center gap-0.5 xl:flex">
           {/* The logo links home, so the desktop nav skips "Home" to save space. */}
           {nav.filter((item) => item.to !== "/").map((item) =>
             item.hasMenu ? (
@@ -73,7 +73,7 @@ export function Header({
                 <NavLink
                   to={item.to}
                   className={({ isActive }) =>
-                    `flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.9rem] transition-colors xl:px-4 xl:text-[0.95rem] ${
+                    `flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] transition-colors ${
                       isActive
                         ? "text-sage-ink"
                         : "text-charcoal hover:text-sage dark:text-chalk"
@@ -105,7 +105,7 @@ export function Header({
                 to={item.to}
                 end={item.to === "/"}
                 className={({ isActive }) =>
-                  `whitespace-nowrap rounded-full px-2.5 py-2 text-[0.9rem] transition-colors xl:px-4 xl:text-[0.95rem] ${
+                  `whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] transition-colors ${
                     isActive
                       ? "text-sage-ink"
                       : "text-charcoal hover:text-sage dark:text-chalk"
@@ -135,7 +135,7 @@ export function Header({
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Menu"
             aria-expanded={mobileOpen}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border text-charcoal dark:text-chalk lg:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border text-charcoal dark:text-chalk xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -144,7 +144,7 @@ export function Header({
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-border bg-background lg:hidden">
+        <div className="border-t border-border bg-background xl:hidden">
           <Container className="flex max-h-[calc(100dvh-5rem)] flex-col gap-1 overflow-y-auto py-6">
             {nav.map((item) => (
               <NavLink
