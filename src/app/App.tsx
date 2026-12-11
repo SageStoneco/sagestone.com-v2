@@ -1,6 +1,5 @@
 import { lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
-import { MotionConfig } from "motion/react";
 import { Analytics } from "@vercel/analytics/react";
 import { Layout, LandingLayout } from "./components/layout/Layout";
 import { Home } from "./pages/Home";
@@ -36,7 +35,7 @@ const NotFound = lazy(() => import("./pages/NotFound").then((m) => ({ default: m
 // and in StaticRouter by the prerender step (src/entry-server.tsx).
 export function AppRoutes() {
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
@@ -69,7 +68,7 @@ export function AppRoutes() {
         </Route>
       </Routes>
       <Analytics />
-    </MotionConfig>
+    </>
   );
 }
 

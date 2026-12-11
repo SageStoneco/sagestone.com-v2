@@ -195,11 +195,11 @@ export function CTABand({
           />
           <NoiseOverlay />
           <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center gap-6">
-            <Eyebrow className="text-chalk/70">Book a Discovery Call</Eyebrow>
+            <Eyebrow className="text-chalk/70!">Book a Discovery Call</Eyebrow>
             <h2 className="text-[1.95rem] leading-[1.12] text-chalk sm:text-[2.1rem] md:text-[2.8rem]">{title}</h2>
             <p className="text-[1.05rem] leading-relaxed text-chalk/70 sm:text-[1.1rem]">{description}</p>
             <div className="mt-2 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <Button to="/contact" size="lg" className="w-full sm:w-auto">
+              <Button to="/contact" size="lg" variant="onDark" className="w-full sm:w-auto">
                 Book a Discovery Call
                 <ArrowRight className="h-4 w-4" />
               </Button>

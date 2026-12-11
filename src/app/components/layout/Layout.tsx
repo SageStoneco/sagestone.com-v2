@@ -17,9 +17,15 @@ export function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SiteEffects />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-charcoal focus:px-5 focus:py-3 focus:text-cloud"
+      >
+        Skip to content
+      </a>
+      <RouteHead />
       <Header dark={dark} onToggleDark={() => setDark((v) => !v)} />
-      <main className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
           <Outlet />
         </Suspense>

@@ -132,7 +132,7 @@ export function Footer() {
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h4 className="text-[0.78rem] uppercase tracking-[0.2em] text-chalk/40" style={{ fontFamily: "var(--font-body)", fontWeight: 500 }}>
+      <h4 className="text-[0.78rem] uppercase tracking-[0.2em] text-chalk/60" style={{ fontFamily: "var(--font-body)", fontWeight: 500 }}>
         {title}
       </h4>
       <ul className="mt-5 flex flex-col gap-3">{children}</ul>

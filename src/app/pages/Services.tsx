@@ -42,7 +42,7 @@ export function Services() {
         <NoiseOverlay />
         <Container className="relative z-10">
           <div className="max-w-2xl">
-            <Eyebrow className="mb-6 text-chalk/60">How Engagement Works</Eyebrow>
+            <Eyebrow className="mb-6 text-chalk/70!">How Engagement Works</Eyebrow>
             <h2 className="text-[2.15rem] leading-[1.08] tracking-[-0.02em] text-chalk md:text-[3rem]">
               Clear from the first conversation.
             </h2>

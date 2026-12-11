@@ -72,7 +72,7 @@ export function SectionHeader({
       } ${className}`}
     >
       {eyebrow && <Eyebrow className="mb-6">{eyebrow}</Eyebrow>}
-      <h2 className="text-[2.15rem] leading-[1.08] tracking-[-0.02em] md:text-[3rem] text-charcoal dark:text-chalk">
+      <h2 className="text-balance text-[2.15rem] leading-[1.08] tracking-[-0.02em] md:text-[3rem] text-charcoal dark:text-chalk">
         {title}
       </h2>
       {description && (
@@ -89,7 +89,7 @@ type ButtonProps = {
   children: ReactNode;
   to?: string;
   href?: string;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "onDark";
   size?: "md" | "lg";
   className?: string;
   onClick?: () => void;
@@ -105,6 +105,8 @@ const buttonVariants: Record<string, string> = {
     "bg-sage-ink text-cloud hover:bg-charcoal shadow-sm hover:shadow-md dark:text-pine dark:hover:bg-chalk",
   secondary:
     "border border-charcoal/20 text-charcoal hover:bg-charcoal hover:text-cloud dark:border-chalk/25 dark:text-chalk dark:hover:bg-chalk dark:hover:text-pine",
+  /* For Pine panels, which stay dark in both themes. */
+  onDark: "bg-chalk text-pine hover:bg-cloud",
   ghost:
     "text-charcoal hover:text-sage dark:text-chalk dark:hover:text-sage",
 };

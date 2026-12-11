@@ -382,7 +382,7 @@ export function KuhaCaseStudy() {
         <Container>
           <div className="relative overflow-hidden rounded-3xl bg-pine px-6 py-14 text-center sm:px-8 sm:py-16 md:px-16 md:py-20">
             <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center gap-6">
-              <Eyebrow className="text-chalk/70">Work With Us</Eyebrow>
+              <Eyebrow className="text-chalk/70!">Work With Us</Eyebrow>
               <h2 className="text-[1.95rem] leading-[1.12] text-chalk sm:text-[2.1rem] md:text-[2.8rem]">
                 Need systems like this?
               </h2>

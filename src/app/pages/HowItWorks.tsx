@@ -35,7 +35,7 @@ export function HowItWorks() {
       <Section className="relative overflow-hidden bg-pine py-24 text-chalk md:py-32">
         <NoiseOverlay />
         <Container className="relative z-10">
-          <Eyebrow className="mb-6 text-chalk/60">The Process</Eyebrow>
+          <Eyebrow className="mb-6 text-chalk/70!">The Process</Eyebrow>
           <h2 className="max-w-2xl text-[2.15rem] leading-[1.08] tracking-[-0.02em] text-chalk md:text-[3rem]">
             Four steps, no guesswork.
           </h2>

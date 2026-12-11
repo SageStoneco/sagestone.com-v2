@@ -104,7 +104,7 @@ export function ServiceDetail() {
       <Section className="relative overflow-hidden bg-pine py-24 text-chalk md:py-32">
         <NoiseOverlay />
         <Container className="relative z-10">
-          <Eyebrow className="mb-12 text-chalk/60">Business Outcomes</Eyebrow>
+          <Eyebrow className="mb-12 text-chalk/70!">Business Outcomes</Eyebrow>
           <div className="grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-3">
             {detail.outcomes.map((o) => (
               <div key={o.label} className="border-t border-chalk/15 pt-6">

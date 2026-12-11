@@ -119,7 +119,7 @@ export function About() {
       <Section className="relative overflow-hidden bg-pine py-24 text-chalk md:py-32">
         <NoiseOverlay />
         <Container className="relative z-10">
-          <Eyebrow className="mb-12 text-chalk/60">By the Numbers</Eyebrow>
+          <Eyebrow className="mb-12 text-chalk/70!">By the Numbers</Eyebrow>
           <div className="grid grid-cols-2 gap-x-12 gap-y-12 lg:grid-cols-4">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col gap-3 border-t border-chalk/15 pt-6">

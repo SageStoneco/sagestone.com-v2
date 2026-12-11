@@ -41,10 +41,13 @@ export function Header({
     setServicesOpen(false);
   }, [location.pathname]);
 
+  // The home hero is Pine in both themes, so the header reads light-on-dark over it.
+  const overPine = location.pathname === "/" && !scrolled && !mobileOpen;
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
+      className={`${overPine ? "dark " : ""}fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || mobileOpen
           ? "border-b border-border bg-background/85 backdrop-blur-md"
           : "border-b border-transparent"
       }`}
@@ -61,6 +64,11 @@ export function Header({
                 className="relative"
                 onMouseEnter={() => setServicesOpen(true)}
                 onMouseLeave={() => setServicesOpen(false)}
+                onFocus={() => setServicesOpen(true)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) setServicesOpen(false);
+                }}
+                onKeyDown={(e) => e.key === "Escape" && setServicesOpen(false)}
               >
                 <NavLink
                   to={item.to}
@@ -111,28 +119,23 @@ export function Header({
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Theme toggle lives in the mobile menu below 640px so the header row
-              never overflows a 375–390px phone screen. Wrapped in spans because the
-              Button's own inline-flex would override a `hidden` class on it. */}
-          <span className="hidden sm:block">
-            <ThemeToggle dark={dark} onToggleDark={onToggleDark} />
-          </span>
-          <span className="hidden sm:block">
-            <Button to="/contact" className="whitespace-nowrap">
-              Book a Call
-            </Button>
-          </span>
-          <span className="sm:hidden">
-            <Button to="/contact" className="whitespace-nowrap px-4">
-              Book
-            </Button>
-          </span>
+          <button
+            type="button"
+            onClick={onToggleDark}
+            aria-label="Toggle dark mode"
+            className="inline-flex max-sm:hidden h-10 w-10 items-center justify-center rounded-full border border-border text-charcoal transition-colors hover:text-sage dark:text-chalk"
+          >
+            {dark ? <Sun className="h-[1.15rem] w-[1.15rem]" /> : <Moon className="h-[1.15rem] w-[1.15rem]" />}
+          </button>
+          <Button to="/contact" className="whitespace-nowrap max-sm:px-3.5 max-sm:text-[0.875rem] max-[369px]:hidden">
+            Book a Call
+          </Button>
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label="Menu"
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border text-charcoal dark:text-chalk lg:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border text-charcoal dark:text-chalk lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -142,7 +145,7 @@ export function Header({
       {/* Mobile menu */}
       {mobileOpen && (
         <div className="border-t border-border bg-background lg:hidden">
-          <Container className="flex flex-col gap-1 py-6">
+          <Container className="flex max-h-[calc(100dvh-5rem)] flex-col gap-1 overflow-y-auto py-6">
             {nav.map((item) => (
               <NavLink
                 key={item.to}
@@ -163,6 +166,10 @@ export function Header({
             </div>
             <Button to="/contact" size="lg" className="mt-4">
               Book a Discovery Call
+            </Button>
+            <Button variant="ghost" className="mt-2 sm:hidden" onClick={onToggleDark}>
+              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {dark ? "Use light theme" : "Use dark theme"}
             </Button>
           </Container>
         </div>
